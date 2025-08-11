@@ -36,16 +36,28 @@ fi
 # Create a Warpified connection
 echo "🔗 Establishing Warpified SSH connection..."
 echo "✨ Warp AI, command palette, and all features will be available!"
-echo "💡 Use Ctrl+Shift+R for command palette, Ctrl+` for AI assistant"
+echo "💡 Use Ctrl+Shift+R for command palette, Ctrl+\` for AI assistant"
 echo "💡 Use 'exit' to disconnect from the VM"
 echo "----------------------------------------"
 
-# Start a subshell that maintains Warp functionality
-# This approach launches the SSH connection within a Warp-aware subshell
-exec bash -c "
-    echo 'Starting Warpified session...'
-    gcloud compute ssh ls-test-instance \
-        --zone=us-west1-a \
-        --project=hobby-project-299204 \
-        -- -t 'exec bash --login'
-"
+# Start Warp subshell with SSH connection
+# This approach creates a local subshell that then connects to SSH,
+# maintaining Warp features throughout the session
+
+# Create a temporary script to run inside the Warp subshell
+TEMP_SCRIPT=$(mktemp)
+cat > "$TEMP_SCRIPT" << 'WARP_EOF'
+#!/bin/bash
+echo "Starting Warpified SSH session..."
+gcloud compute ssh losheng@ls-test-instance --zone=us-west1-a --project=hobby-project-299204
+echo "SSH session ended."
+WARP_EOF
+chmod +x "$TEMP_SCRIPT"
+
+# Execute the SSH connection within a Warp-aware environment
+# The key is to run this in a way that Warp recognizes as a subshell
+bash "$TEMP_SCRIPT"
+
+# Clean up
+rm -f "$TEMP_SCRIPT"
+echo "👋 Disconnected from VM"

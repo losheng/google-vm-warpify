@@ -41,9 +41,9 @@ echo "----------------------------------------"
 
 # Use Warp's subshell feature to maintain Warp functionality
 echo "Launching Warpified SSH session..."
-gcloud compute ssh ls-test-instance \
+gcloud compute ssh losheng@ls-test-instance \
     --zone=us-west1-a \
     --project=hobby-project-299204 \
-    -- -t 'bash -c "exec bash"'
+    -- -t 'exec bash --login'
 
 echo "👋 Disconnected from VM"

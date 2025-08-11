@@ -5,9 +5,13 @@
 alias vm="~/Documents/Dev/google-vm/connect-to-vm.sh"
 alias connect-vm="~/Documents/Dev/google-vm/connect-to-vm.sh"
 
-# Warpified connection (with Warp features in remote session)
+# Warpified connection (standard SSH with Warp UI)
 alias wvm="~/Documents/Dev/google-vm/warpify-vm.sh"
 alias warp-vm="~/Documents/Dev/google-vm/warpify-vm.sh"
+
+# Enhanced VM connection (better remote terminal experience)
+alias evm="~/Documents/Dev/google-vm/enhanced-vm.sh"
+alias enhanced-vm="~/Documents/Dev/google-vm/enhanced-vm.sh"
 
 # Utility aliases
 alias vm-status="gcloud compute instances describe ls-test-instance --zone=us-west1-a --format='value(status)' --project=hobby-project-299204"

@@ -59,25 +59,38 @@ vm
 
 ---
 
-### `warpify-vm.sh` - Warpified Connection Script ⭐
+### `warpify-vm.sh` - Standard Warp SSH Connection
 
-**Purpose**: Creates a Warpified SSH connection that maintains Warp Terminal features in the remote session.
+**Purpose**: Connects to the VM using standard SSH while maintaining Warp's local terminal features.
 
-**Features**:
-- ✅ All features from standard connection script
-- ✅ **Warp AI Assistant** available remotely (`Ctrl+``)
-- ✅ **Command Palette** in remote session (`Ctrl+Shift+R`)
-- ✅ **Block-based terminal** with syntax highlighting
-- ✅ **Smart command suggestions** and completion
-- ✅ Full Warp UI/UX experience on remote VM
+**Important Note**: True "Warpification" (having Warp AI, command palette, etc. work inside SSH sessions) is limited because SSH runs a shell on the remote machine. Warp's features are local to your terminal.
+
+**What you get**:
+- ✅ All features from standard connection script  
+- ✅ **Warp's local features** (AI assistant works for local commands before/after SSH)
+- ✅ **Beautiful Warp UI** for the SSH connection itself
+- ✅ **Standard SSH session** on the remote VM
 
 **Usage**:
 ```bash
 ./warpify-vm.sh
 ```
 
-**What is Warpify?**
-Warpify is Warp Terminal's feature that enables Warp's advanced capabilities (AI assistant, command palette, beautiful UI) in subshells and SSH sessions. Instead of losing Warp's features when you SSH into a remote machine, Warpify maintains them throughout your remote session.
+### `enhanced-vm.sh` - Enhanced Remote Terminal ⭐
+
+**Purpose**: Connects to the VM and sets up an enhanced remote terminal experience with better tools.
+
+**Features**:
+- ✅ All standard connection features
+- ✅ **Auto-installs enhanced terminal tools** (zsh, tmux, htop, tree, etc.)
+- ✅ **Oh My Zsh** for better shell experience
+- ✅ **256-color terminal support**
+- ✅ **Better remote development environment**
+
+**Usage**:
+```bash
+./enhanced-vm.sh
+```
 
 ---
 
