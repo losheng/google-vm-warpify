@@ -1,0 +1,35 @@
+# Google Cloud VM Connection Scripts - .gitignore
+
+# Temporary files
+*.tmp
+*.log
+
+# SSH keys (if any get generated locally)
+*.pem
+*.key
+id_rsa*
+
+# Google Cloud credentials (security)
+*credential*
+*service-account*
+*.json
+
+# macOS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Local environment files
+.env
+.env.local

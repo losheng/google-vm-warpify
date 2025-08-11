@@ -1,0 +1,51 @@
+#!/bin/bash
+
+# Warpified Google Cloud VM Connection Script
+# This script connects to the VM and enables Warp features in the remote session
+
+echo "🚀 Connecting to Google Cloud VM with Warp features..."
+
+# Set the Google Cloud project
+echo "📋 Setting Google Cloud project..."
+gcloud config set project hobby-project-299204
+
+# Set the active account (if needed)
+echo "👤 Ensuring correct account is active..."
+gcloud config set account losheng@gmail.com
+
+# Verify authentication (will prompt to login if needed)
+echo "🔐 Verifying authentication..."
+gcloud auth list --filter=status:ACTIVE --format="value(account)" | grep -q "losheng@gmail.com"
+if [ $? -ne 0 ]; then
+    echo "🔑 Authentication required. Opening browser..."
+    gcloud auth login losheng@gmail.com
+fi
+
+# Check if the instance is running
+echo "🔍 Checking instance status..."
+INSTANCE_STATUS=$(gcloud compute instances describe ls-test-instance --zone=us-west1-a --format="value(status)" 2>/dev/null)
+
+if [ "$INSTANCE_STATUS" != "RUNNING" ]; then
+    echo "⚠️  Instance is not running (status: $INSTANCE_STATUS)"
+    echo "🔄 Starting instance..."
+    gcloud compute instances start ls-test-instance --zone=us-west1-a
+    echo "⏳ Waiting for instance to start..."
+    sleep 10
+fi
+
+# Create a Warpified connection
+echo "🔗 Establishing Warpified SSH connection..."
+echo "✨ Warp AI, command palette, and all features will be available!"
+echo "💡 Use Ctrl+Shift+R for command palette, Ctrl+` for AI assistant"
+echo "💡 Use 'exit' to disconnect from the VM"
+echo "----------------------------------------"
+
+# Start a subshell that maintains Warp functionality
+# This approach launches the SSH connection within a Warp-aware subshell
+exec bash -c "
+    echo 'Starting Warpified session...'
+    gcloud compute ssh ls-test-instance \
+        --zone=us-west1-a \
+        --project=hobby-project-299204 \
+        -- -t 'exec bash --login'
+"
